@@ -1,0 +1,8 @@
+training: {steps: 60, batch: 64, horizon: 12, evaluation_trajectories: 500, monitor_trajectories: 100}
+seeds: 1
+streams: [[S3, vision]]
+worlds: [synergistic]
+fit: 300
+edits: 100
+accounting_contexts: 16
+accounting_step: 8
