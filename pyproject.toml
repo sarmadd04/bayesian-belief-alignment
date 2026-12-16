@@ -1,0 +1,59 @@
+[project]
+name = "belief-geometry"
+version = "0.1.0"
+description = "An exactly solvable laboratory for representational convergence in multimodal models"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+    "torch>=2.6",
+    "numpy>=2.0",
+    "scipy>=1.14",
+    "polars>=1.10",
+    "pydantic>=2.8",
+    "typer>=0.12",
+    "matplotlib>=3.9",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+encoders = ["transformers>=4.45", "pillow>=10"]
+
+[project.scripts]
+belief-geometry = "belief_geometry.cli:app"
+
+[dependency-groups]
+dev = ["pytest>=8.3", "pytest-xdist>=3.6", "hypothesis>=6.110", "ruff>=0.7", "mypy>=1.13", "types-pyyaml>=6.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/belief_geometry"]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform != 'darwin'" }]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "NPY", "PT", "C4"]
+ignore = ["B008", "RUF002"]
+
+[tool.mypy]
+python_version = "3.12"
+packages = ["belief_geometry"]
+mypy_path = "src"
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: exactness checks that sample millions of steps"]
