@@ -66,7 +66,22 @@ world the past fades so fast that short memory and Bayesian belief are almost th
 
 So I built one that can. Its factors change three times more slowly and the signals are weak, so a good belief has to
 gather evidence over many steps, and the last three observations explain only about three quarters of it. The prediction,
-written down before any training: the posterior must beat every rival there. That experiment (E10) is still running.
+written down before any training, was that the posterior must beat every rival there. It did. These are the
+errors of predicted alignment once each model's own encoding is fitted, lower is better:
+
+| What the models are assumed to track | Error in the first world | Error in the slow world |
+|---|---|---|
+| The exact belief | <!--laptop|E9|theories|posterior|calibrated_error|estimate;.3f-->0.007<!----> | <!--laptop|E10|theories|posterior|calibrated_error|estimate;.3f-->0.007<!----> |
+| A fading average of the evidence | <!--laptop|E9|theories|fading_average|calibrated_error|estimate;.3f-->0.147<!----> | <!--laptop|E10|theories|fading_average|calibrated_error|estimate;.3f-->0.102<!----> |
+| The last three observations | <!--laptop|E9|theories|last_three_observations|calibrated_error|estimate;.3f-->0.009<!----> | <!--laptop|E10|theories|last_three_observations|calibrated_error|estimate;.3f-->0.262<!----> |
+| A plain running average | <!--laptop|E9|theories|running_average|calibrated_error|estimate;.3f-->0.391<!----> | <!--laptop|E10|theories|running_average|calibrated_error|estimate;.3f-->0.229<!----> |
+| The last observation | <!--laptop|E9|theories|last_observation|calibrated_error|estimate;.3f-->0.120<!----> | <!--laptop|E10|theories|last_observation|calibrated_error|estimate;.3f-->0.340<!----> |
+
+![Rival explanations in the world built to separate them](results/figures/laptop/e10_memory.png)
+
+Two footnotes. Correlation alone does not separate the theories here, they all reach about
+<!--laptop|E10|theories|posterior|free_correlation|estimate;.2f-->0.88<!---->; only the size of the error does. And this world is harder to
+learn: the worst model ends <!--laptop|E10|worst_gap_nats;.2f-->0.11<!----> nats above the optimum.
 
 ## Still running
 

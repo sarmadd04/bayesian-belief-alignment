@@ -332,6 +332,186 @@
           }
         }
       }
+    },
+    "E10": {
+      "pairs": 32,
+      "removal": {
+        "intact": {
+          "estimate": 0.3473,
+          "low": 0.3099,
+          "high": 0.4829,
+          "units": 8
+        },
+        "belief_removed": {
+          "estimate": 0.012,
+          "low": 0.0099,
+          "high": 0.0196,
+          "units": 8
+        },
+        "others_removed": {
+          "estimate": 0.3474,
+          "low": 0.3102,
+          "high": 0.4829,
+          "units": 8
+        },
+        "directions_removed": {
+          "estimate": 4.75,
+          "low": 2.875,
+          "high": 5.875,
+          "units": 8
+        },
+        "variance_left": {
+          "estimate": 0.0424,
+          "low": 0.0297,
+          "high": 0.0551,
+          "units": 8
+        },
+        "control_variance_left": {
+          "estimate": 0.9738,
+          "low": 0.9675,
+          "high": 0.9798,
+          "units": 8
+        }
+      },
+      "theories": {
+        "posterior": {
+          "free_correlation": {
+            "estimate": 0.8811,
+            "low": -0.0857,
+            "high": 0.9999,
+            "units": 8
+          },
+          "free_error": {
+            "estimate": 0.0648,
+            "low": 0.0088,
+            "high": 0.1602,
+            "units": 8
+          },
+          "calibrated_correlation": {
+            "estimate": 0.9998,
+            "low": 0.9993,
+            "high": 1.0,
+            "units": 8
+          },
+          "calibrated_error": {
+            "estimate": 0.0075,
+            "low": 0.0046,
+            "high": 0.0121,
+            "units": 8
+          }
+        },
+        "fading_average": {
+          "free_correlation": {
+            "estimate": 0.8833,
+            "low": -0.0756,
+            "high": 0.9998,
+            "units": 8
+          },
+          "free_error": {
+            "estimate": 0.0907,
+            "low": 0.048,
+            "high": 0.1995,
+            "units": 8
+          },
+          "calibrated_correlation": {
+            "estimate": 0.9991,
+            "low": 0.9969,
+            "high": 1.0,
+            "units": 8
+          },
+          "calibrated_error": {
+            "estimate": 0.1025,
+            "low": 0.0925,
+            "high": 0.1439,
+            "units": 8
+          }
+        },
+        "last_three_observations": {
+          "free_correlation": {
+            "estimate": 0.8801,
+            "low": -0.141,
+            "high": 0.9984,
+            "units": 8
+          },
+          "free_error": {
+            "estimate": 0.237,
+            "low": 0.2,
+            "high": 0.338,
+            "units": 8
+          },
+          "calibrated_correlation": {
+            "estimate": 0.9946,
+            "low": 0.9897,
+            "high": 0.9993,
+            "units": 8
+          },
+          "calibrated_error": {
+            "estimate": 0.2621,
+            "low": 0.2331,
+            "high": 0.3705,
+            "units": 8
+          }
+        },
+        "running_average": {
+          "free_correlation": {
+            "estimate": 0.8808,
+            "low": -0.0814,
+            "high": 0.9997,
+            "units": 8
+          },
+          "free_error": {
+            "estimate": 0.1144,
+            "low": 0.0705,
+            "high": 0.2356,
+            "units": 8
+          },
+          "calibrated_correlation": {
+            "estimate": 0.9983,
+            "low": 0.994,
+            "high": 1.0,
+            "units": 8
+          },
+          "calibrated_error": {
+            "estimate": 0.2286,
+            "low": 0.2045,
+            "high": 0.3192,
+            "units": 8
+          }
+        },
+        "last_observation": {
+          "free_correlation": {
+            "estimate": 0.8791,
+            "low": -0.0512,
+            "high": 0.9981,
+            "units": 8
+          },
+          "free_error": {
+            "estimate": 0.2995,
+            "low": 0.2655,
+            "high": 0.4152,
+            "units": 8
+          },
+          "calibrated_correlation": {
+            "estimate": 0.995,
+            "low": 0.9753,
+            "high": 0.9996,
+            "units": 8
+          },
+          "calibrated_error": {
+            "estimate": 0.34,
+            "low": 0.3036,
+            "high": 0.4728,
+            "units": 8
+          }
+        }
+      },
+      "worst_gap_nats": 0.11369,
+      "explains_posterior": {
+        "fading_average": 0.7579,
+        "last_three_observations": 0.735,
+        "running_average": 0.5086,
+        "last_observation": 0.4128
+      }
     }
   },
   "smoke": {
