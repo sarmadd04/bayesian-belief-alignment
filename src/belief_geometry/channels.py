@@ -78,7 +78,7 @@ class FusionSpec(BaseModel):
         return image, sentence
 
 
-SETTINGS: dict[str, ChannelSpec] = {
+STANDARD_SETTINGS: dict[str, ChannelSpec] = {
     name: ChannelSpec(reliabilities=reliabilities)
     for name, reliabilities in {
         "S1": (0.80, 0.80, 0.80),
@@ -91,6 +91,18 @@ SETTINGS: dict[str, ChannelSpec] = {
         "S8": (0.0, 0.50, 0.95),
     }.items()
 }
+
+FAINT_SETTINGS: dict[str, ChannelSpec] = {
+    name: ChannelSpec(reliabilities=reliabilities)
+    for name, reliabilities in {
+        "F1": (0.50, 0.50, 0.50),
+        "F2": (0.50, 0.50, 0.0),
+        "F3": (0.0, 0.50, 0.50),
+        "F4": (0.50, 0.0, 0.0),
+    }.items()
+}
+
+SETTINGS = STANDARD_SETTINGS | FAINT_SETTINGS
 
 FUSION_WORLDS: dict[str, FusionSpec] = {
     "redundant": FusionSpec(

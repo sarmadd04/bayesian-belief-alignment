@@ -11,6 +11,8 @@ from belief_geometry.experiments.e5_stress import Stress
 from belief_geometry.experiments.e6_fusion import Fusion
 from belief_geometry.experiments.e7_editing import Editing
 from belief_geometry.experiments.e8_real_encoders import RealEncoders
+from belief_geometry.experiments.e9_necessity import Necessity
+from belief_geometry.experiments.e10_memory import Memory
 
 EXPERIMENTS: dict[str, Experiment[Any]] = {
     experiment.name: experiment
@@ -23,5 +25,7 @@ EXPERIMENTS: dict[str, Experiment[Any]] = {
         Fusion(),
         Editing(),
         RealEncoders(),
+        Necessity(),
+        Memory(),
     )
 }

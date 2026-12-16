@@ -7,7 +7,7 @@ from typing import Any, ClassVar
 import polars as pl
 from pydantic import BaseModel, ConfigDict
 
-from belief_geometry.channels import SETTINGS
+from belief_geometry.channels import STANDARD_SETTINGS
 from belief_geometry.fused import FusionConfig
 from belief_geometry.store import ResultStore
 from belief_geometry.train import StreamConfig, TrainingConfig
@@ -24,7 +24,7 @@ class ExperimentConfig(BaseModel):
 
 
 class StreamGridConfig(ExperimentConfig):
-    settings: tuple[str, ...] = tuple(SETTINGS)
+    settings: tuple[str, ...] = tuple(STANDARD_SETTINGS)
 
     def grid(self) -> list[StreamConfig]:
         return [

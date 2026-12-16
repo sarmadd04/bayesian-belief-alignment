@@ -1,0 +1,3 @@
+training: {steps: 60, batch: 64, horizon: 12, evaluation_trajectories: 500, monitor_trajectories: 100}
+seeds: 1
+settings: [S3, S5]
