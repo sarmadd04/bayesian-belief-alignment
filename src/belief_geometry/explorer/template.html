@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belief geometry: what each model believes</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --muted: #666666; --grid: #e7e7e7;
+  --exact: #257de0; --decoded: #f47230; --wash: #cce3fd55;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --muted: #9c9c9c; --grid: #303030;
+    --exact: #338ced; --decoded: #e76624; --wash: #0e3d7e55;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 system-ui, sans-serif; }
+main { max-width: 1080px; margin: 0 auto; padding: 40px 24px 64px; }
+h1 { font-size: 28px; line-height: 1.2; margin: 0 0 8px; text-wrap: balance; }
+h2 { font-size: 18px; margin: 0 0 4px; }
+p { max-width: 68ch; color: var(--muted); margin: 0 0 16px; }
+section { background: var(--surface); border-radius: 12px; padding: 24px; margin-top: 24px; }
+.controls { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; margin: 16px 0; }
+label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+select, button { font: inherit; color: var(--ink); background: var(--page); border: 1px solid var(--grid); border-radius: 8px; padding: 7px 12px; min-height: 38px; }
+button { cursor: pointer; min-width: 76px; }
+:focus-visible { outline: 2px solid var(--exact); outline-offset: 2px; }
+input[type=range] { width: min(280px, 60vw); accent-color: var(--exact); min-height: 38px; }
+.stage { display: grid; grid-template-columns: repeat(3, 1fr) 210px; gap: 16px; align-items: start; }
+figure { margin: 0; }
+figcaption { font-size: 13px; color: var(--muted); text-align: center; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { fill: var(--muted); font-size: 11px; }
+.observation { display: grid; gap: 8px; justify-items: center; text-align: center; }
+canvas { width: 160px; height: 160px; image-rendering: pixelated; border-radius: 8px; }
+.sentence { min-height: 160px; display: grid; place-items: center; font-size: 20px; line-height: 1.35; padding: 8px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+.plot { display: grid; grid-template-columns: minmax(0, 520px) 1fr; gap: 24px; }
+.readout { font-variant-numeric: tabular-nums; }
+.readout dt { color: var(--muted); font-size: 13px; }
+.readout dd { margin: 0 0 10px; font-size: 22px; }
+.dot { cursor: pointer; }
+details { margin-top: 16px; }
+.scroll { max-height: 320px; overflow: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 13px; }
+th, td { text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--grid); }
+th:nth-child(-n+2), td:nth-child(-n+2) { text-align: left; }
+th { position: sticky; top: 0; background: var(--surface); color: var(--muted); font-weight: 500; }
+@media (max-width: 820px) {
+  .stage { grid-template-columns: repeat(2, 1fr); }
+  .plot { grid-template-columns: 1fr; }
+  main { padding: 24px 16px 48px; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Two models, one hidden world, two partial views</h1>
+<p>The hidden world changes step by step. Each model sees only its own channel. The ideal observer's belief can be computed exactly, so you can watch how closely a trained network keeps the same belief inside its activations.</p>
+
+<section aria-labelledby="beliefs">
+<h2 id="beliefs">Beliefs, step by step</h2>
+<p>Each triangle is one factor. A corner means certainty, the centre means no idea.</p>
+<div class="controls">
+<label>Model <select id="stream"></select></label>
+<label>Trajectory <select id="trajectory"></select></label>
+<label><span id="stepLabel">Step</span><input id="step" type="range" min="0" value="0"></label>
+<button id="play" type="button">Play</button>
+</div>
+<div class="stage" id="stage"></div>
+<div class="legend"><span><i style="background:var(--exact)"></i>ideal observer</span><span><i style="background:var(--decoded)"></i>read out of the network</span><span><i style="border:2px solid var(--ink)"></i>true hidden value</span></div>
+</section>
+
+<section aria-labelledby="pairs">
+<h2 id="pairs">Predicted against measured alignment</h2>
+<p>One dot per vision and text model. On the dashed line, the prediction is exact.</p>
+<div class="controls"><label>Prediction <select id="predictor"><option value="parameter_free">Before training</option><option value="calibrated">Calibrated</option></select></label></div>
+<div class="plot"><svg id="scatter" viewBox="0 0 460 440" role="img" aria-label="Predicted against measured alignment for every pair"></svg><dl class="readout" id="readout" aria-live="polite"></dl></div>
+<details><summary>All pairs as a table</summary><div class="scroll"><table id="table"></table></div></details>
+</section>
+</main>
+<script>
+const DATA = /*DATA*/null;
+const FACTORS = ["shape", "color", "pattern"];
+const VALUES = [["square", "disc", "triangle"], ["red", "green", "blue"], ["level", "upright", "slanted"]];
+const SVG = "http://www.w3.org/2000/svg";
+const CORNERS = [[100, 14], [186, 163], [14, 163]];
+const byId = id => document.getElementById(id);
+const state = { stream: 0, trajectory: 0, step: 0, timer: null, pair: 0 };
+
+function node(name, attributes, text) {
+  const element = document.createElementNS(SVG, name);
+  for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+
+function place(belief) {
+  const clipped = belief.map(p => Math.max(0, p));
+  const total = clipped.reduce((a, b) => a + b, 0) || 1;
+  return [0, 1].map(axis => clipped.reduce((sum, p, i) => sum + (p / total) * CORNERS[i][axis], 0));
+}
+
+function triangle(stream, factor) {
+  const svg = node("svg", { viewBox: "0 0 200 190", role: "img", "aria-label": `${FACTORS[factor]} belief` });
+  svg.append(node("polygon", { points: CORNERS.join(" "), fill: "var(--wash)", stroke: "var(--grid)" }));
+  const truth = stream.states[state.trajectory][state.step][factor];
+  CORNERS.forEach(([x, y], value) => {
+    if (value === truth) svg.append(node("circle", { cx: x, cy: y, r: 7, fill: "none", stroke: "var(--ink)", "stroke-width": 2 }));
+    const below = value > 0;
+    svg.append(node("text", { x, y: below ? y + 22 : y - 12 + 24, dx: below ? 0 : 14, "text-anchor": below ? "middle" : "start" }, VALUES[factor][value]));
+  });
+  for (const [key, radius] of [["exact", 7], ["decoded", 4.5]]) {
+    const path = stream[key][state.trajectory].slice(0, state.step + 1).map(row => place(row[factor]));
+    const recent = path.slice(-6);
+    svg.append(node("polyline", { points: recent.map(p => p.join(",")).join(" "), fill: "none", stroke: `var(--${key})`, "stroke-width": 2, "stroke-opacity": 0.45, "stroke-linejoin": "round" }));
+    const [x, y] = path.at(-1);
+    const dot = node("circle", { cx: x, cy: y, r: radius, fill: `var(--${key})`, stroke: "var(--surface)", "stroke-width": 2 });
+    const belief = stream[key][state.trajectory][state.step][factor];
+    dot.append(node("title", {}, belief.map((p, i) => `${VALUES[factor][i]} ${(100 * p).toFixed(0)}%`).join(", ")));
+    svg.append(dot);
+  }
+  const figure = document.createElement("figure");
+  const caption = document.createElement("figcaption");
+  const reliability = stream.reliabilities[factor];
+  caption.textContent = reliability ? `${FACTORS[factor]}, shown ${Math.round(reliability * 100)}% reliably` : `${FACTORS[factor]}, never shown`;
+  figure.append(svg, caption);
+  return figure;
+}
+
+function observation(stream) {
+  const box = document.createElement("div");
+  box.className = "observation";
+  if (stream.frames) {
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 20;
+    const bytes = Uint8Array.from(atob(stream.frames[state.trajectory]), c => c.charCodeAt(0));
+    const image = new ImageData(20, 20);
+    const start = state.step * 1200;
+    for (let i = 0; i < 400; i++) {
+      for (let c = 0; c < 3; c++) image.data[i * 4 + c] = bytes[start + i * 3 + c];
+      image.data[i * 4 + 3] = 255;
+    }
+    canvas.getContext("2d").putImageData(image, 0, 0);
+    canvas.setAttribute("role", "img");
+    canvas.setAttribute("aria-label", "Image shown to the model");
+    box.append(canvas);
+  } else {
+    const sentence = document.createElement("div");
+    sentence.className = "sentence";
+    sentence.textContent = stream.sentences[state.trajectory][state.step];
+    box.append(sentence);
+  }
+  const caption = document.createElement("div");
+  caption.className = "legend";
+  caption.textContent = "what the model sees now";
+  box.append(caption);
+  return box;
+}
+
+function drawStage() {
+  const stream = DATA.streams[state.stream];
+  byId("step").max = stream.states[0].length - 1;
+  byId("step").value = state.step;
+  byId("stepLabel").textContent = `Step ${state.step + 1} of ${stream.states[0].length}`;
+  byId("stage").replaceChildren(...FACTORS.map((_, factor) => triangle(stream, factor)), observation(stream));
+}
+
+function stop() {
+  clearInterval(state.timer);
+  state.timer = null;
+  byId("play").textContent = "Play";
+}
+
+function togglePlay() {
+  if (state.timer) return stop();
+  const last = DATA.streams[state.stream].states[0].length - 1;
+  if (state.step === last) state.step = 0;
+  byId("play").textContent = "Pause";
+  state.timer = setInterval(() => {
+    if (state.step === last) return stop();
+    state.step += 1;
+    drawStage();
+  }, 650);
+}
+
+function drawScatter() {
+  const svg = byId("scatter");
+  const key = byId("predictor").value;
+  const x = v => 48 + v * 392, y = v => 396 - v * 380;
+  svg.replaceChildren();
+  for (const tick of [0, 0.25, 0.5, 0.75, 1]) {
+    svg.append(node("line", { x1: x(0), x2: x(1), y1: y(tick), y2: y(tick), stroke: "var(--grid)" }));
+    svg.append(node("text", { x: 40, y: y(tick) + 4, "text-anchor": "end" }, tick));
+    svg.append(node("text", { x: x(tick), y: 414, "text-anchor": "middle" }, tick));
+  }
+  svg.append(node("line", { x1: x(0), y1: y(0), x2: x(1), y2: y(1), stroke: "var(--muted)", "stroke-width": 1.5, "stroke-dasharray": "6 4" }));
+  svg.append(node("text", { x: x(0.5), y: 434, "text-anchor": "middle" }, "predicted alignment"));
+  svg.append(node("text", { x: 0, y: 0, transform: `translate(10 ${y(0.5)}) rotate(-90)`, "text-anchor": "middle" }, "measured alignment"));
+  DATA.pairs.forEach((pair, index) => {
+    const chosen = index === state.pair;
+    const dot = node("circle", { class: "dot", cx: x(pair[key]), cy: y(pair.measured), r: chosen ? 8 : 5, fill: chosen ? "var(--decoded)" : "var(--exact)", stroke: "var(--surface)", "stroke-width": 2 });
+    const choose = () => { if (state.pair !== index) { state.pair = index; drawScatter(); } };
+    dot.addEventListener("pointerenter", choose);
+    dot.addEventListener("click", choose);
+    svg.append(dot);
+  });
+  svg.append(svg.querySelector("circle[r='8']"));
+  const pair = DATA.pairs[state.pair];
+  const entries = [["Vision model sees", pair.vision], ["Text model sees", pair.text], ["Seed", pair.seed], ["Measured", pair.measured.toFixed(3)], ["Predicted before training", pair.parameter_free.toFixed(3)], ["Calibrated prediction", pair.calibrated.toFixed(3)]];
+  byId("readout").replaceChildren(...entries.flatMap(([term, value]) => {
+    const dt = document.createElement("dt"), dd = document.createElement("dd");
+    dt.textContent = term;
+    dd.textContent = value;
+    return [dt, dd];
+  }));
+}
+
+function drawTable() {
+  const columns = ["vision", "text", "seed", "measured", "parameter_free", "calibrated"];
+  const row = (cells, tag) => {
+    const tr = document.createElement("tr");
+    for (const cell of cells) {
+      const td = document.createElement(tag);
+      td.textContent = cell;
+      tr.append(td);
+    }
+    return tr;
+  };
+  byId("table").append(row(["Vision", "Text", "Seed", "Measured", "Before training", "Calibrated"], "th"), ...DATA.pairs.map(pair => row(columns.map(c => pair[c]), "td")));
+}
+
+DATA.streams.forEach((stream, index) => byId("stream").add(new Option(`${stream.modality} ${stream.setting}`, index)));
+DATA.streams[0].states.forEach((_, index) => byId("trajectory").add(new Option(index + 1, index)));
+byId("stream").addEventListener("change", event => { stop(); state.stream = +event.target.value; drawStage(); });
+byId("trajectory").addEventListener("change", event => { stop(); state.trajectory = +event.target.value; state.step = 0; drawStage(); });
+byId("step").addEventListener("input", event => { stop(); state.step = +event.target.value; drawStage(); });
+byId("play").addEventListener("click", togglePlay);
+byId("predictor").addEventListener("change", drawScatter);
+drawStage();
+drawScatter();
+drawTable();
+</script>
+</body>
+</html>
