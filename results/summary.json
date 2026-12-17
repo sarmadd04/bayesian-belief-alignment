@@ -512,6 +512,826 @@
         "running_average": 0.5086,
         "last_observation": 0.4128
       }
+    },
+    "E6": {
+      "redundant/early": {
+        "captured": {
+          "estimate": 0.9987,
+          "low": 0.9987,
+          "high": 0.9987,
+          "units": 2
+        },
+        "by_kind": {
+          "image: redundant": 0.9934,
+          "text: redundant": 0.9997
+        },
+        "robustness": {
+          "intact: gap": 0.0006,
+          "image missing: gap": 0.2477,
+          "text missing: gap": 9.7523,
+          "calmer: gap to adapted observer": 0.0484,
+          "calmer: gap to training observer": 0.0011,
+          "restless: gap to adapted observer": 0.1057,
+          "restless: gap to training observer": -0.0016,
+          "contradiction: distance to joint observer": 0.0078,
+          "contradiction: distance to image-only observer": 1.071,
+          "contradiction: distance to text-only observer": 0.0293
+        }
+      },
+      "redundant/late": {
+        "captured": {
+          "estimate": 0.9626,
+          "low": 0.9626,
+          "high": 0.9626,
+          "units": 2
+        },
+        "by_kind": {
+          "image: redundant": 0.9398,
+          "text: redundant": 0.9582
+        },
+        "robustness": {
+          "intact: gap": 0.0171,
+          "image missing: gap": 0.2637,
+          "text missing: gap": 2.3028,
+          "calmer: gap to adapted observer": 0.0725,
+          "calmer: gap to training observer": 0.0252,
+          "restless: gap to adapted observer": 0.095,
+          "restless: gap to training observer": -0.0123,
+          "contradiction: distance to joint observer": 0.0122,
+          "contradiction: distance to image-only observer": 0.8978,
+          "contradiction: distance to text-only observer": 0.0261
+        }
+      },
+      "redundant/cross": {
+        "captured": {
+          "estimate": 0.9846,
+          "low": 0.9846,
+          "high": 0.9846,
+          "units": 2
+        },
+        "by_kind": {
+          "image: redundant": 0.971,
+          "text: redundant": 0.987
+        },
+        "robustness": {
+          "intact: gap": 0.0065,
+          "image missing: gap": 0.288,
+          "text missing: gap": 2.6149,
+          "calmer: gap to adapted observer": 0.0567,
+          "calmer: gap to training observer": 0.0094,
+          "restless: gap to adapted observer": 0.1031,
+          "restless: gap to training observer": -0.0042,
+          "contradiction: distance to joint observer": 0.0096,
+          "contradiction: distance to image-only observer": 0.9411,
+          "contradiction: distance to text-only observer": 0.026
+        }
+      },
+      "unique/early": {
+        "captured": {
+          "estimate": 0.9988,
+          "low": 0.9988,
+          "high": 0.9988,
+          "units": 2
+        },
+        "by_kind": {
+          "image: unique to image": 0.9994,
+          "text: unique to text": 0.9993
+        },
+        "robustness": {
+          "intact: gap": 0.0011,
+          "image missing: gap": 0.8388,
+          "text missing: gap": 8.2566,
+          "calmer: gap to adapted observer": 0.0739,
+          "calmer: gap to training observer": 0.001,
+          "restless: gap to adapted observer": 0.1296,
+          "restless: gap to training observer": -0.0013,
+          "contradiction: distance to joint observer": 0.0002,
+          "contradiction: distance to image-only observer": 0.0002,
+          "contradiction: distance to text-only observer": 0.4319
+        }
+      },
+      "unique/late": {
+        "captured": {
+          "estimate": 0.999,
+          "low": 0.999,
+          "high": 0.999,
+          "units": 2
+        },
+        "by_kind": {
+          "image: unique to image": 0.9931,
+          "text: unique to text": 0.9996
+        },
+        "robustness": {
+          "intact: gap": 0.0008,
+          "image missing: gap": 0.8751,
+          "text missing: gap": 2.4297,
+          "calmer: gap to adapted observer": 0.0745,
+          "calmer: gap to training observer": 0.0016,
+          "restless: gap to adapted observer": 0.1308,
+          "restless: gap to training observer": -0.0001,
+          "contradiction: distance to joint observer": 0.0008,
+          "contradiction: distance to image-only observer": 0.0008,
+          "contradiction: distance to text-only observer": 0.4307
+        }
+      },
+      "unique/cross": {
+        "captured": {
+          "estimate": 0.9991,
+          "low": 0.9991,
+          "high": 0.9991,
+          "units": 2
+        },
+        "by_kind": {
+          "image: unique to image": 0.9996,
+          "text: unique to text": 0.9996
+        },
+        "robustness": {
+          "intact: gap": 0.0008,
+          "image missing: gap": 0.8669,
+          "text missing: gap": 3.3437,
+          "calmer: gap to adapted observer": 0.0743,
+          "calmer: gap to training observer": 0.0014,
+          "restless: gap to adapted observer": 0.1307,
+          "restless: gap to training observer": -0.0003,
+          "contradiction: distance to joint observer": 0.0009,
+          "contradiction: distance to image-only observer": 0.0009,
+          "contradiction: distance to text-only observer": 0.4329
+        }
+      },
+      "synergistic/early": {
+        "captured": {
+          "estimate": 0.9916,
+          "low": 0.9916,
+          "high": 0.9916,
+          "units": 2
+        },
+        "by_kind": {
+          "image: synergistic": 0.9865
+        },
+        "robustness": {
+          "intact: gap": 0.0024,
+          "image missing: gap": 0.6963,
+          "text missing: gap": 1.1102,
+          "calmer: gap to adapted observer": 0.0447,
+          "calmer: gap to training observer": 0.0071,
+          "restless: gap to adapted observer": 0.0649,
+          "restless: gap to training observer": -0.0022,
+          "contradiction: distance to joint observer": 0.0041
+        }
+      },
+      "synergistic/late": {
+        "captured": {
+          "estimate": -0.0001,
+          "low": -0.0001,
+          "high": -0.0001,
+          "units": 2
+        },
+        "by_kind": {
+          "image: synergistic": -0.0002
+        },
+        "robustness": {
+          "intact: gap": 0.39,
+          "image missing: gap": 0.3901,
+          "text missing: gap": 2.8078,
+          "calmer: gap to adapted observer": 0.6094,
+          "calmer: gap to training observer": 0.5718,
+          "restless: gap to adapted observer": 0.1359,
+          "restless: gap to training observer": 0.0688,
+          "contradiction: distance to joint observer": 0.3934
+        }
+      },
+      "synergistic/cross": {
+        "captured": {
+          "estimate": -0.0001,
+          "low": -0.0001,
+          "high": -0.0001,
+          "units": 2
+        },
+        "by_kind": {
+          "image: synergistic": -0.0001
+        },
+        "robustness": {
+          "intact: gap": 0.39,
+          "image missing: gap": 0.3901,
+          "text missing: gap": 2.3295,
+          "calmer: gap to adapted observer": 0.6094,
+          "calmer: gap to training observer": 0.5718,
+          "restless: gap to adapted observer": 0.1359,
+          "restless: gap to training observer": 0.0688,
+          "contradiction: distance to joint observer": 0.3934
+        }
+      },
+      "mixed/early": {
+        "captured": {
+          "estimate": 0.6906,
+          "low": 0.6906,
+          "high": 0.6906,
+          "units": 2
+        },
+        "by_kind": {
+          "image: redundant": 0.9923,
+          "image: synergistic": 0.0,
+          "text: redundant": 0.9966,
+          "text: unique to text": 0.9982
+        },
+        "robustness": {
+          "intact: gap": 0.3917,
+          "image missing: gap": 0.508,
+          "text missing: gap": 11.453,
+          "calmer: gap to adapted observer": 0.6992,
+          "calmer: gap to training observer": 0.5775,
+          "restless: gap to adapted observer": 0.3049,
+          "restless: gap to training observer": 0.0673,
+          "contradiction: distance to joint observer": 0.401
+        }
+      },
+      "mixed/late": {
+        "captured": {
+          "estimate": 0.6771,
+          "low": 0.6771,
+          "high": 0.6771,
+          "units": 2
+        },
+        "by_kind": {
+          "image: redundant": 0.9376,
+          "image: synergistic": 0.0009,
+          "text: redundant": 0.9569,
+          "text: unique to text": 0.9985
+        },
+        "robustness": {
+          "intact: gap": 0.408,
+          "image missing: gap": 0.6431,
+          "text missing: gap": 10.9254,
+          "calmer: gap to adapted observer": 0.7233,
+          "calmer: gap to training observer": 0.6017,
+          "restless: gap to adapted observer": 0.293,
+          "restless: gap to training observer": 0.0554,
+          "contradiction: distance to joint observer": 0.4054
+        }
+      },
+      "mixed/cross": {
+        "captured": {
+          "estimate": 0.6885,
+          "low": 0.6885,
+          "high": 0.6885,
+          "units": 2
+        },
+        "by_kind": {
+          "image: redundant": 0.9752,
+          "image: synergistic": 0.0009,
+          "text: redundant": 0.9953,
+          "text: unique to text": 0.9985
+        },
+        "robustness": {
+          "intact: gap": 0.3943,
+          "image missing: gap": 0.7196,
+          "text missing: gap": 11.8918,
+          "calmer: gap to adapted observer": 0.7025,
+          "calmer: gap to training observer": 0.5809,
+          "restless: gap to adapted observer": 0.3032,
+          "restless: gap to training observer": 0.0656,
+          "contradiction: distance to joint observer": 0.4039
+        }
+      },
+      "steps_to_half": {
+        "redundant/early/image: redundant": 30,
+        "redundant/early/text: redundant": 30,
+        "redundant/late/image: redundant": 100,
+        "redundant/late/text: redundant": 30,
+        "redundant/cross/image: redundant": 100,
+        "redundant/cross/text: redundant": 30,
+        "unique/early/image: unique to image": 30,
+        "unique/early/text: unique to text": 100,
+        "unique/late/image: unique to image": 10,
+        "unique/late/text: unique to text": 30,
+        "unique/cross/image: unique to image": 10,
+        "unique/cross/text: unique to text": 30,
+        "synergistic/early/image: synergistic": 3000,
+        "synergistic/late/image: synergistic": null,
+        "synergistic/cross/image: synergistic": null,
+        "mixed/early/image: redundant": 100,
+        "mixed/early/image: synergistic": null,
+        "mixed/early/text: redundant": 100,
+        "mixed/early/text: unique to text": 100,
+        "mixed/late/image: redundant": 100,
+        "mixed/late/image: synergistic": null,
+        "mixed/late/text: redundant": 100,
+        "mixed/late/text: unique to text": 100,
+        "mixed/cross/image: redundant": 100,
+        "mixed/cross/image: synergistic": null,
+        "mixed/cross/text: redundant": 100,
+        "mixed/cross/text: unique to text": 100
+      }
+    },
+    "E7": {
+      "vision S1": {
+        "after block 1": {
+          "unedited": 1.5544,
+          "belief": 0.1135,
+          "random": 1.309,
+          "transplant": 0.1167,
+          "unchanged_target": 0.0101
+        },
+        "after block 2": {
+          "unedited": 1.5544,
+          "belief": 0.0177,
+          "random": 1.1824,
+          "transplant": 0.0101,
+          "unchanged_target": 0.0101
+        }
+      },
+      "vision S3": {
+        "after block 1": {
+          "unedited": 1.2967,
+          "belief": 0.1019,
+          "random": 0.9776,
+          "transplant": 0.0827,
+          "unchanged_target": 0.0033
+        },
+        "after block 2": {
+          "unedited": 1.2967,
+          "belief": 0.0182,
+          "random": 0.9218,
+          "transplant": 0.0033,
+          "unchanged_target": 0.0033
+        }
+      },
+      "text S1": {
+        "after block 1": {
+          "unedited": 0.5408,
+          "belief": 0.2734,
+          "random": 0.5462,
+          "transplant": 0.2741,
+          "unchanged_target": 0.0016
+        },
+        "after block 2": {
+          "unedited": 0.5408,
+          "belief": 0.1687,
+          "random": 0.5489,
+          "transplant": 0.1673,
+          "unchanged_target": 0.0016
+        },
+        "after block 3": {
+          "unedited": 0.5408,
+          "belief": 0.0066,
+          "random": 0.5605,
+          "transplant": 0.0016,
+          "unchanged_target": 0.0016
+        }
+      },
+      "fused redundant": {
+        "after block 1": {
+          "unedited": 1.6218,
+          "belief": 0.5952,
+          "random": 1.529,
+          "transplant": 0.5865,
+          "unchanged_target": 0.0002
+        },
+        "after block 2": {
+          "unedited": 1.6218,
+          "belief": 0.0279,
+          "random": 1.2607,
+          "transplant": 0.0113,
+          "unchanged_target": 0.0002
+        },
+        "after block 3": {
+          "unedited": 1.6218,
+          "belief": 0.0189,
+          "random": 1.0968,
+          "transplant": 0.0002,
+          "unchanged_target": 0.0002
+        }
+      },
+      "fused synergistic": {
+        "after block 1": {
+          "unedited": 0.7747,
+          "belief": 0.741,
+          "random": 0.767,
+          "transplant": 0.3855,
+          "unchanged_target": 0.0035
+        },
+        "after block 2": {
+          "unedited": 0.7747,
+          "belief": 0.7731,
+          "random": 0.7629,
+          "transplant": 0.0691,
+          "unchanged_target": 0.0035
+        },
+        "after block 3": {
+          "unedited": 0.7747,
+          "belief": 0.7782,
+          "random": 0.763,
+          "transplant": 0.0035,
+          "unchanged_target": 0.0035
+        }
+      },
+      "fused mixed": {
+        "after block 1": {
+          "unedited": 1.9299,
+          "belief": 0.6344,
+          "random": 1.7042,
+          "transplant": 0.6471,
+          "unchanged_target": 0.3855
+        },
+        "after block 2": {
+          "unedited": 1.9299,
+          "belief": 0.4069,
+          "random": 1.6415,
+          "transplant": 0.4018,
+          "unchanged_target": 0.3855
+        },
+        "after block 3": {
+          "unedited": 1.9299,
+          "belief": 0.402,
+          "random": 1.4539,
+          "transplant": 0.3855,
+          "unchanged_target": 0.3855
+        }
+      }
+    },
+    "E5": {
+      "standard": {
+        "pairs": 4,
+        "failed": 0,
+        "mean_measured": 0.544,
+        "parameter_free_error": {
+          "estimate": 0.0661,
+          "low": 0.0661,
+          "high": 0.0661,
+          "units": 2
+        },
+        "calibrated_error": {
+          "estimate": 0.0083,
+          "low": 0.0083,
+          "high": 0.0083,
+          "units": 2
+        },
+        "calibrated_joint_error": {
+          "estimate": 0.0077,
+          "low": 0.0077,
+          "high": 0.0077,
+          "units": 2
+        },
+        "explained": {
+          "vision": 0.9477,
+          "text": 0.9804
+        },
+        "factor_readout": {
+          "vision": {
+            "shape": 0.99,
+            "color": 0.989,
+            "pattern": 0.986
+          },
+          "text": {
+            "shape": 0.996,
+            "color": 0.99,
+            "pattern": 0.994
+          }
+        }
+      },
+      "contrastive": {
+        "pairs": 4,
+        "failed": 0,
+        "mean_measured": 0.5674,
+        "parameter_free_error": {
+          "estimate": 0.0841,
+          "low": 0.0841,
+          "high": 0.0841,
+          "units": 2
+        },
+        "calibrated_error": {
+          "estimate": 0.008,
+          "low": 0.008,
+          "high": 0.008,
+          "units": 2
+        },
+        "calibrated_joint_error": {
+          "estimate": 0.0075,
+          "low": 0.0075,
+          "high": 0.0075,
+          "units": 2
+        },
+        "explained": {
+          "vision": 0.9295,
+          "text": 0.971
+        },
+        "factor_readout": {
+          "vision": {
+            "shape": 0.99,
+            "color": 0.99,
+            "pattern": -0.032
+          },
+          "text": {
+            "shape": 0.997,
+            "color": 0.995,
+            "pattern": 0.992
+          }
+        }
+      },
+      "jepa": {
+        "pairs": 4,
+        "failed": 0,
+        "mean_measured": 0.2195,
+        "parameter_free_error": {
+          "estimate": 0.3582,
+          "low": 0.3582,
+          "high": 0.3582,
+          "units": 2
+        },
+        "calibrated_error": {
+          "estimate": 0.0023,
+          "low": 0.0023,
+          "high": 0.0023,
+          "units": 2
+        },
+        "calibrated_joint_error": {
+          "estimate": 0.0027,
+          "low": 0.0027,
+          "high": 0.0027,
+          "units": 2
+        },
+        "explained": {
+          "vision": 0.8428,
+          "text": 0.869
+        },
+        "factor_readout": {
+          "vision": {
+            "shape": 0.206,
+            "color": 0.966,
+            "pattern": 0.473
+          },
+          "text": {
+            "shape": 0.995,
+            "color": 0.993,
+            "pattern": 0.989
+          }
+        }
+      },
+      "width 4": {
+        "pairs": 4,
+        "failed": 0,
+        "mean_measured": 0.0856,
+        "parameter_free_error": {
+          "estimate": 0.4921,
+          "low": 0.4921,
+          "high": 0.4921,
+          "units": 2
+        },
+        "calibrated_error": {
+          "estimate": 0.0102,
+          "low": 0.0102,
+          "high": 0.0102,
+          "units": 2
+        },
+        "calibrated_joint_error": {
+          "estimate": 0.0109,
+          "low": 0.0109,
+          "high": 0.0109,
+          "units": 2
+        },
+        "explained": {
+          "vision": 0.9245,
+          "text": 0.3559
+        },
+        "factor_readout": {
+          "vision": {
+            "shape": 0.676,
+            "color": 0.416,
+            "pattern": 0.272
+          },
+          "text": {
+            "shape": 0.37,
+            "color": 0.018,
+            "pattern": -0.001
+          }
+        }
+      },
+      "width 16": {
+        "pairs": 4,
+        "failed": 0,
+        "mean_measured": 0.5263,
+        "parameter_free_error": {
+          "estimate": 0.0781,
+          "low": 0.0781,
+          "high": 0.0781,
+          "units": 2
+        },
+        "calibrated_error": {
+          "estimate": 0.0073,
+          "low": 0.0073,
+          "high": 0.0073,
+          "units": 2
+        },
+        "calibrated_joint_error": {
+          "estimate": 0.0073,
+          "low": 0.0073,
+          "high": 0.0073,
+          "units": 2
+        },
+        "explained": {
+          "vision": 0.9467,
+          "text": 0.9681
+        },
+        "factor_readout": {
+          "vision": {
+            "shape": 0.979,
+            "color": 0.973,
+            "pattern": 0.968
+          },
+          "text": {
+            "shape": 0.975,
+            "color": 0.964,
+            "pattern": 0.979
+          }
+        }
+      },
+      "width 128": {
+        "pairs": 4,
+        "failed": 0,
+        "mean_measured": 0.5414,
+        "parameter_free_error": {
+          "estimate": 0.0707,
+          "low": 0.0707,
+          "high": 0.0707,
+          "units": 2
+        },
+        "calibrated_error": {
+          "estimate": 0.0117,
+          "low": 0.0117,
+          "high": 0.0117,
+          "units": 2
+        },
+        "calibrated_joint_error": {
+          "estimate": 0.0112,
+          "low": 0.0112,
+          "high": 0.0112,
+          "units": 2
+        },
+        "explained": {
+          "vision": 0.9552,
+          "text": 0.9816
+        },
+        "factor_readout": {
+          "vision": {
+            "shape": 0.981,
+            "color": 0.993,
+            "pattern": 0.989
+          },
+          "text": {
+            "shape": 0.997,
+            "color": 0.995,
+            "pattern": 0.995
+          }
+        }
+      },
+      "doubled nuisance": {
+        "pairs": 4,
+        "failed": 0,
+        "mean_measured": 0.5465,
+        "parameter_free_error": {
+          "estimate": 0.0574,
+          "low": 0.0574,
+          "high": 0.0574,
+          "units": 2
+        },
+        "calibrated_error": {
+          "estimate": 0.0106,
+          "low": 0.0106,
+          "high": 0.0106,
+          "units": 2
+        },
+        "calibrated_joint_error": {
+          "estimate": 0.0097,
+          "low": 0.0097,
+          "high": 0.0097,
+          "units": 2
+        },
+        "explained": {
+          "vision": 0.9131,
+          "text": 0.9806
+        },
+        "factor_readout": {
+          "vision": {
+            "shape": 0.964,
+            "color": 0.987,
+            "pattern": 0.983
+          },
+          "text": {
+            "shape": 0.996,
+            "color": 0.988,
+            "pattern": 0.995
+          }
+        }
+      },
+      "coupled world": {
+        "pairs": 4,
+        "failed": 0,
+        "mean_measured": 0.5735,
+        "parameter_free_error": {
+          "estimate": 0.0355,
+          "low": 0.0355,
+          "high": 0.0355,
+          "units": 2
+        },
+        "calibrated_error": {
+          "estimate": 0.0184,
+          "low": 0.0184,
+          "high": 0.0184,
+          "units": 2
+        },
+        "calibrated_joint_error": {
+          "estimate": 0.0098,
+          "low": 0.0098,
+          "high": 0.0098,
+          "units": 2
+        },
+        "explained": {
+          "vision": 0.9295,
+          "text": 0.9658
+        },
+        "factor_readout": {
+          "vision": {
+            "shape": 0.987,
+            "color": 0.989,
+            "pattern": 0.966
+          },
+          "text": {
+            "shape": 0.996,
+            "color": 0.989,
+            "pattern": 0.991
+          }
+        }
+      },
+      "recurrent": {
+        "pairs": 4,
+        "failed": 0,
+        "mean_measured": 0.5332,
+        "parameter_free_error": {
+          "estimate": 0.0595,
+          "low": 0.0595,
+          "high": 0.0595,
+          "units": 2
+        },
+        "calibrated_error": {
+          "estimate": 0.0124,
+          "low": 0.0124,
+          "high": 0.0124,
+          "units": 2
+        },
+        "calibrated_joint_error": {
+          "estimate": 0.0121,
+          "low": 0.0121,
+          "high": 0.0121,
+          "units": 2
+        },
+        "explained": {
+          "vision": 0.8576,
+          "text": 0.9448
+        },
+        "factor_readout": {
+          "vision": {
+            "shape": 0.98,
+            "color": 0.978,
+            "pattern": 0.985
+          },
+          "text": {
+            "shape": 0.992,
+            "color": 0.987,
+            "pattern": 0.99
+          }
+        }
+      }
+    },
+    "E8": {
+      "caption_subsets": 31,
+      "parameter_free": {
+        "correlation": {
+          "estimate": 0.4248,
+          "low": 0.0795,
+          "high": 0.7004,
+          "units": 31
+        },
+        "mean_absolute_error": {
+          "estimate": 0.2945,
+          "low": 0.221,
+          "high": 0.3726,
+          "units": 31
+        }
+      },
+      "calibrated": {
+        "correlation": {
+          "estimate": 1.0,
+          "low": 1.0,
+          "high": 1.0,
+          "units": 31
+        },
+        "mean_absolute_error": {
+          "estimate": 0.0029,
+          "low": 0.002,
+          "high": 0.0037,
+          "units": 31
+        }
+      }
     }
   },
   "smoke": {

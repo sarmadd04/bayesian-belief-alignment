@@ -83,11 +83,67 @@ Two footnotes. Correlation alone does not separate the theories here, they all r
 <!--laptop|E10|theories|posterior|free_correlation|estimate;.2f-->0.88<!---->; only the size of the error does. And this world is harder to
 learn: the worst model ends <!--laptop|E10|worst_gap_nats;.2f-->0.11<!----> nats above the optimum.
 
-## Still running
+## Moving the belief by hand
 
-Changing the objective, width, noise and architecture (E5), what fusion models leave behind (E6), and editing beliefs
-inside a model to see whether its answers follow (E7). Their results will appear here when they finish, whichever way
-they point.
+Reading the belief out of a model proves little if the model ignores it. So I edited it: take one sequence, compute
+what the ideal observer would believe after a *different* history, and push the model's activations along its belief
+directions by exactly that difference. If the belief is causal, the next prediction should become the one the ideal
+observer makes for the other history. Distance from that answer, in nats, edited after the second block:
+
+| Model | No edit | Random push, same size | Belief edit | Whole activation copied |
+|---|---|---|---|---|
+| Image model, setting S1 | <!--laptop|E7|vision S1|after block 2|unedited;.2f-->1.55<!----> | <!--laptop|E7|vision S1|after block 2|random;.2f-->1.18<!----> | **<!--laptop|E7|vision S1|after block 2|belief;.2f-->0.02<!---->** | <!--laptop|E7|vision S1|after block 2|transplant;.2f-->0.01<!----> |
+| Text model, setting S1 | <!--laptop|E7|text S1|after block 2|unedited;.2f-->0.54<!----> | <!--laptop|E7|text S1|after block 2|random;.2f-->0.55<!----> | **<!--laptop|E7|text S1|after block 2|belief;.2f-->0.17<!---->** | <!--laptop|E7|text S1|after block 2|transplant;.2f-->0.17<!----> |
+| Fusion model, redundant world | <!--laptop|E7|fused redundant|after block 2|unedited;.2f-->1.62<!----> | <!--laptop|E7|fused redundant|after block 2|random;.2f-->1.26<!----> | **<!--laptop|E7|fused redundant|after block 2|belief;.2f-->0.03<!---->** | <!--laptop|E7|fused redundant|after block 2|transplant;.2f-->0.01<!----> |
+| Fusion model, synergistic world | <!--laptop|E7|fused synergistic|after block 2|unedited;.2f-->0.77<!----> | <!--laptop|E7|fused synergistic|after block 2|random;.2f-->0.76<!----> | **<!--laptop|E7|fused synergistic|after block 2|belief;.2f-->0.77<!---->** | <!--laptop|E7|fused synergistic|after block 2|transplant;.2f-->0.07<!----> |
+
+A push of a few dimensions does almost everything the whole activation does, and a random push of the same size does
+nearly nothing. The text model finishes forming its belief one block later; edited after its third block it lands
+<!--laptop|E7|text S1|after block 3|belief;.2f-->0.01<!----> nats from the answer. The last row is the exception: in the synergistic world the edit fails although the model does use the
+information. Whatever carries the combined belief there is not the linear direction I found.
+
+![Distance from the edited answer for every model and layer](results/figures/laptop/e7_editing.png)
+
+## What fusion models leave behind
+
+In three worlds the text and the image carry information about the hidden state that is redundant, unique to one
+stream, or synergistic (visible only when both are combined). Since the ideal observer can be computed for each stream
+and for both together, I could measure what share of each kind a fusion model actually uses.
+
+![Share of the available information used, over training](results/figures/laptop/e6_fusion.png)
+
+Redundant and unique information is used fully by every architecture within about 100 steps. Synergy is different. Models
+that encode each stream separately and merge later (late fusion and cross attention) used none of it. Early fusion used
+<!--laptop|E6|synergistic/early|captured|estimate;.2f-->0.99<!---->, but needed thousands of steps. In the mixed world, where synergy competes with
+easier signals, no model learned it at all and each stayed about <!--laptop|E6|mixed/early|robustness|intact: gap;.2f-->0.39<!----> nats above the
+optimum. Separately, every fusion model leaned on the text: losing the text cost between
+<!--laptop|E6|synergistic/early|robustness|text missing: gap;.1f-->1.1<!----> and <!--laptop|E6|mixed/cross|robustness|text missing: gap;.1f-->11.9<!----> nats, losing the image under one.
+
+## Does it hold when I change the recipe?
+
+One model pair per row, settings S1 and S7, alignment errors as in the first table:
+
+| Variation | Measured alignment | Error, nothing trained | Error, own encoding fitted |
+|---|---|---|---|
+| Standard training | <!--laptop|E5|standard|mean_measured;.2f-->0.54<!----> | <!--laptop|E5|standard|parameter_free_error|estimate;.3f-->0.066<!----> | <!--laptop|E5|standard|calibrated_error|estimate;.3f-->0.008<!----> |
+| Contrastive objective | <!--laptop|E5|contrastive|mean_measured;.2f-->0.57<!----> | <!--laptop|E5|contrastive|parameter_free_error|estimate;.3f-->0.084<!----> | <!--laptop|E5|contrastive|calibrated_error|estimate;.3f-->0.008<!----> |
+| Predicting in latent space (JEPA) | <!--laptop|E5|jepa|mean_measured;.2f-->0.22<!----> | <!--laptop|E5|jepa|parameter_free_error|estimate;.3f-->0.358<!----> | <!--laptop|E5|jepa|calibrated_error|estimate;.3f-->0.002<!----> |
+| Width 4 instead of 64 | <!--laptop|E5|width 4|mean_measured;.2f-->0.09<!----> | <!--laptop|E5|width 4|parameter_free_error|estimate;.3f-->0.492<!----> | <!--laptop|E5|width 4|calibrated_error|estimate;.3f-->0.010<!----> |
+| Width 128 | <!--laptop|E5|width 128|mean_measured;.2f-->0.54<!----> | <!--laptop|E5|width 128|parameter_free_error|estimate;.3f-->0.071<!----> | <!--laptop|E5|width 128|calibrated_error|estimate;.3f-->0.012<!----> |
+| Twice the distractions | <!--laptop|E5|doubled nuisance|mean_measured;.2f-->0.55<!----> | <!--laptop|E5|doubled nuisance|parameter_free_error|estimate;.3f-->0.057<!----> | <!--laptop|E5|doubled nuisance|calibrated_error|estimate;.3f-->0.011<!----> |
+| Factors that influence each other | <!--laptop|E5|coupled world|mean_measured;.2f-->0.57<!----> | <!--laptop|E5|coupled world|parameter_free_error|estimate;.3f-->0.035<!----> | <!--laptop|E5|coupled world|calibrated_error|estimate;.3f-->0.018<!----> |
+| Recurrent network, not a transformer | <!--laptop|E5|recurrent|mean_measured;.2f-->0.53<!----> | <!--laptop|E5|recurrent|parameter_free_error|estimate;.3f-->0.059<!----> | <!--laptop|E5|recurrent|calibrated_error|estimate;.3f-->0.012<!----> |
+
+Fitted to each model's own encoding, the prediction survives every variation. Without fitting it breaks twice, and in
+instructive ways. A model four units wide cannot hold the posterior, and the text model reads out the color factor
+with R² of <!--laptop|E5|width 4|factor_readout|text|color;.2f-->0.02<!---->. The latent-space objective keeps the belief in a code that is far less
+alike between the two models (alignment <!--laptop|E5|jepa|mean_measured;.2f-->0.22<!---->), so posterior overlap alone overestimates it.
+
+**Real encoders.** Frozen DINOv2-small on rendered scenes against MiniLM on captions that mention each of the 31
+possible sets of attributes. Overlap of the posteriors predicts their alignment only weakly (correlation
+<!--laptop|E8|parameter_free|correlation;interval-->0.425 [0.080, 0.700]<!---->). Fitting each encoding first brings the error to <!--laptop|E8|calibrated|mean_absolute_error|estimate;.3f-->0.003<!---->,
+but that is nearly automatic here, because a caption is a fixed function of the attributes it names. Real encoders do
+not simply mirror the posterior, and this test is too easy to say more.
 
 ## Try it
 
@@ -133,8 +189,10 @@ to being first.
 
 - The laptop profile uses 2,000 steps and two seeds where the plan asked for 3,000 and three. Everything here ran on
   four CPU cores. The `extended` profile holds the larger version and has not been run.
+- E5, E6 and E7 use one seed, and E5 only the settings S1 and S7.
 - E9 and E10 were not planned. I added them because the original experiments could not answer the obvious objection.
 - Attention has a learned recency slope. Without it, fading memory was the last and slowest thing to be learned.
 - Fusion models start from a symbol recognizer that is trained first and then frozen. Left trainable, it was slowly
   destroyed by gradient noise before the fusion part had learned anything.
-- E8, which would test frozen real encoders, needs a 180 MB download and has not been run.
+- E8 needs a 180 MB download (`--allow-download`). It uses synthetic scenes, so it tests real encoders but not real
+  images.
